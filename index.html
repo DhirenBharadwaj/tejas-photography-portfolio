@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  
+<head>
+    <meta charset="utf-8" />
+    <title>Photography portfolio</title>
+    <meta name="claude:search" content="A photography portfolio landing page with a liquid cursor reveal. Moving the pointer or a finger uncovers a rainy night photo beneath a daytime coast photo."/>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@700&family=UnifrakturMaguntia&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="src/styles/style.css" />
+  </head>
+
+  <body>
+    <h1 aria-label="Photography portfolio">
+      <span class="l">PH<i>O</i>TOG<i>RA</i>PHY</span>
+      <span class="l"><i>P</i>O<i>R</i>TF<i>O</i>L<i>I</i>O</span>
+    </h1>
+
+    <div id="w" aria-hidden="true">
+      <span class="l">PH<i>O</i>TOG<i>RA</i>PHY</span>
+      <span class="l"><i>P</i>O<i>R</i>TF<i>O</i>L<i>I</i>O</span>
+    </div>
+
+    <canvas aria-hidden="true"></canvas>
+
+    <nav aria-label="Main">
+      <a href="src/side-pages/more.html" style="--i: 0"><b>More</b></a
+      ><a href="src/side-pages/about.html" style="--i: 1"><b>About</b></a
+      ><a href="src/side-pages/contact.html" style="--i: 2"><b>Contact</b></a>
+    </nav>
+
+    <div class="follower" aria-hidden="true"></div>
+    <div class="wipe wip" aria-hidden="true"><p>Work in progress</p></div>
+
+    <button aria-expanded="false" aria-label="Menu">
+      <span>MENU</span><span>BACK</span>
+    </button>
+
+    <script src="src/scripts/images.js"></script>
+    <script src="src/scripts/script.js"></script>
+    <script src="src/scripts/menu.js"></script>
+  </body>
+</html>
