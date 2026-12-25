@@ -1,0 +1,112 @@
+/* let the page scroll */
+html,
+body {
+  height: auto;
+  overflow: visible;
+  background: #0a0908;
+  scrollbar-width: none;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body.open {
+  overflow: hidden;
+}
+
+h1,
+#w {
+  position: absolute;
+  top: 31vh;
+}
+
+canvas {
+  height: 100vh;
+  touch-action: pan-y;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 22vw;
+  grid-auto-flow: dense;
+  gap: 12px;
+  padding: 12px;
+}
+
+.bento img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.bento .main {
+  grid-area: span 2 / span 2;
+}
+
+.bento .tall {
+  grid-row: span 2;
+}
+
+.bento .wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 700px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 46vw;
+  }
+}
+
+.bento img {
+  transition:
+    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
+}
+
+/* only for devices with a real cursor */
+@media (hover: hover) and (pointer: fine) {
+  .bento:has(img:hover) img:not(:hover) {
+    scale: 0.95;
+  }
+
+  .bento img:hover {
+    position: relative;
+    z-index: 2; /* sits above the grey layer, so stays in colour */
+    scale: 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento img {
+    transition: none;
+  }
+}
+
+.bento {
+  position: relative;
+}
+
+/* grey layer with a see-through circle at the cursor */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #0000 220px, #000 340px);
+  mask-image: radial-gradient(circle at var(--x) var(--y), #0000 220px, #000 340px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento:has(img:hover) .shade {
+    opacity: 1;
+  }
+}

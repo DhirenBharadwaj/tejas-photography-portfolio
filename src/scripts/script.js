@@ -141,7 +141,7 @@ function size() {
 function frame(ms) {
   const t = ms / 1000,
     idle = ms - last > 3000;
-  const show = !mouse || ms - last < 250;
+  const show = (!mouse || ms - last < 250) && !document.querySelector(".loader:not(.done)");
   if (mouse && show && grow < 0.02 && p) {
     m = { ...p };
     s = { ...p };
@@ -186,7 +186,7 @@ function frame(ms) {
   requestAnimationFrame(frame);
 }
 const move = (e) => {
-  p = { x: e.clientX, y: e.clientY };
+  p = { x: e.pageX, y: e.pageY };
   last = performance.now();
 };
 addEventListener("pointermove", move);

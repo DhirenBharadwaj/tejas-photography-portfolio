@@ -29,6 +29,14 @@ follow();
 
 document.querySelectorAll("nav a").forEach((link) => {
   link.addEventListener("click", (e) => {
+    // links to a section on this page: close the menu and scroll there
+    const hash = link.getAttribute("href");
+    if (hash.startsWith("#")) {
+      e.preventDefault();
+      set(false);
+      document.querySelector(hash).scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.shiftKey || still) return;
     e.preventDefault();
     // grow out of the blob; fall back to the click or link if it's hidden
