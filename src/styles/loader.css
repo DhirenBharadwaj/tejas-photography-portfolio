@@ -29,3 +29,12 @@
   transform-origin: left;
   scale: 0 1;
 }
+
+footer a {
+  display: block;
+  padding: 10px 12px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
